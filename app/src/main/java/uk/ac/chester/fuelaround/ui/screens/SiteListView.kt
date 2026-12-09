@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -24,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import uk.ac.chester.fuelaround.domain.models.FuelType
 import uk.ac.chester.fuelaround.domain.models.Site
 import uk.ac.chester.fuelaround.ui.components.EmptySites
+import uk.ac.chester.fuelaround.ui.components.FilterView
 import uk.ac.chester.fuelaround.ui.components.FuelPicker
 import uk.ac.chester.fuelaround.ui.components.RequestLocationPermission
 import uk.ac.chester.fuelaround.ui.components.SiteList
@@ -104,6 +107,30 @@ fun SiteListView(
                         rowModelFor = viewModel::rowModelFor,
                         onSiteSelected = onSiteSelected
                     )
+                }
+            }
+            if (showFilters) {
+                ModalBottomSheet(
+                    onDismissRequest = {
+                        showFilters = false
+                    }
+                ) {
+                    FilterView(draftMaxDistanceMiles,
+                        { draftMaxDistanceMiles = it },
+                        draftSortByPrice,
+                        { draftSortByPrice = it },
+                        Modifier.padding(bottom = 16.dp))
+                    Button(
+                        onClick = {
+                            viewModel.updateMaxDistanceMiles(draftMaxDistanceMiles)
+                            viewModel.updateSortByPrice(draftSortByPrice)
+                            showFilters = false
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                            .padding(16.dp)
+                    ) {
+                        Text("Apply")
+                    }
                 }
             }
         }
