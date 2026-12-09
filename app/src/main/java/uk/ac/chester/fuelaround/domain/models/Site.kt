@@ -2,6 +2,7 @@ package uk.ac.chester.fuelaround.domain.models
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonPrimitive
 import java.util.Locale
 
 enum class FuelType(val shortName: String) {
@@ -56,5 +57,24 @@ class Site (
     fun formattedPrice(type: FuelType) : String {
         val price = priceForFuelType(type)
         return price?.let { String.format(Locale.UK,"%.1fp", it) } ?: "N/A"
+    }
+
+    companion object {
+        val preview = Site(
+            id = "gcqfn1wd5k4j",
+            brand = "Asda",
+            address = "Abbey Park - North London Road, Coventry",
+            postcode = "CV3 4AR",
+            location = Coordinates(
+                latitudeJson = JsonPrimitive(52.3914),
+                longitudeJson = JsonPrimitive(-1.4868)
+            ),
+            prices = Prices(
+                e10 = 128.7,
+                b7 = 136.7,
+                null,
+                null
+            )
+        )
     }
 }
