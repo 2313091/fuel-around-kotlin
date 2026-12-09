@@ -107,4 +107,8 @@ class SiteListViewModel(application: Application) : AndroidViewModel(application
         }
         return loc.distanceTo(siteLoc).toDouble()
     }
+
+    fun isFavourite(siteId: String) : Boolean {
+        return favourites.value.contains(siteId)
+    }
 }
